@@ -64,50 +64,12 @@ const CONFIG = {
    Below this line you don't need to change anything ✨
    ========================================================= */
 
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => document.querySelectorAll(s);
+// ($, $$, floating hearts and burstHearts come from common.js)
 
 // Fill names
 $$(".js-her-name").forEach((el) => (el.textContent = CONFIG.herName));
 $$(".js-his-name").forEach((el) => (el.textContent = CONFIG.hisName));
 $("#question-text").textContent = CONFIG.question;
-
-/* ---------- Floating hearts background ---------- */
-const HEARTS = ["💖", "💕", "💗", "💓", "💞", "🌸", "❤️", "✨"];
-function spawnFloatingHeart() {
-  const h = document.createElement("span");
-  h.className = "float-heart";
-  h.textContent = HEARTS[Math.floor(Math.random() * HEARTS.length)];
-  h.style.left = Math.random() * 100 + "vw";
-  h.style.fontSize = 14 + Math.random() * 22 + "px";
-  h.style.animationDuration = 7 + Math.random() * 7 + "s";
-  h.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
-  $("#hearts-bg").appendChild(h);
-  h.addEventListener("animationend", () => h.remove());
-}
-setInterval(spawnFloatingHeart, 550);
-for (let i = 0; i < 8; i++) setTimeout(spawnFloatingHeart, i * 200);
-
-/* ---------- Heart burst on click ---------- */
-function burstHearts(x, y, count = 8) {
-  for (let i = 0; i < count; i++) {
-    const h = document.createElement("span");
-    h.className = "click-heart";
-    h.textContent = HEARTS[Math.floor(Math.random() * HEARTS.length)];
-    h.style.left = x + "px";
-    h.style.top = y + "px";
-    const angle = (Math.PI * 2 * i) / count;
-    const dist = 50 + Math.random() * 50;
-    h.style.setProperty("--dx", Math.cos(angle) * dist + "px");
-    h.style.setProperty("--dy", Math.sin(angle) * dist + "px");
-    document.body.appendChild(h);
-    h.addEventListener("animationend", () => h.remove());
-  }
-}
-document.addEventListener("click", (e) => {
-  if (e.target.closest("#no-btn")) return;
-  burstHearts(e.clientX, e.clientY, 6);
-});
 
 /* ---------- Envelope intro ---------- */
 const envelope = $("#envelope");
