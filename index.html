@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffe3ec" />
+  <!-- stop Samsung Internet / Chrome "force dark mode" from inverting the pink theme -->
+  <meta name="color-scheme" content="only light" />
+  <title>A Little Surprise For You 💌</title>
+  <meta name="description" content="A little something made with love." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div id="hearts-bg" aria-hidden="true"></div>
+
+  <!-- Music toggle -->
+  <button id="music-btn" class="music-btn hidden" aria-label="Toggle music" title="Play / pause music">🎵</button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <!-- ===== 1. Envelope intro ===== -->
+  <section id="intro" class="screen active">
+    <p class="intro-hint">Hey <span class="js-her-name">Love</span>, this is for you 💕</p>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <span>💖</span>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">❤</div>
+    </div>
+    <p class="tap-hint">tap the envelope to open</p>
+  </section>
+
+  <!-- ===== 2. Main content ===== -->
+  <main id="main" class="hidden">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-heart" aria-hidden="true">💖</div>
+      <p class="hero-date">Mr &amp; Mrs · 10 · 11 · 2026</p>
+      <h1 class="script-title">To My Beautiful Wife, <span class="js-her-name">Love</span> 💕</h1>
+      <p class="subtitle">I made this little corner of the internet just for you.</p>
+      <div class="scroll-down">scroll down ↓</div>
+    </section>
+
+    <!-- Love letter -->
+    <section class="card letter-card reveal">
+      <h2 class="script-title small">My Love Letter To You</h2>
+      <p id="letter-text" class="letter-text"></p>
+      <p class="signature">— Forever yours, <span class="js-his-name">Me</span> 💌</p>
+    </section>
+
+    <!-- Days together counter -->
+    <section class="card counter-card reveal">
+      <h2 class="script-title small">We've Been Married&nbsp;For</h2>
+      <div class="counter">
+        <div><span id="c-days">0</span><small>days</small></div>
+        <div><span id="c-hours">0</span><small>hours</small></div>
+        <div><span id="c-mins">0</span><small>minutes</small></div>
+        <div><span id="c-secs">0</span><small>seconds</small></div>
+      </div>
+      <p class="counter-note">...and this is only the beginning of our forever. ✨</p>
+    </section>
+
+    <!-- Reasons -->
+    <section class="reveal">
+      <h2 class="script-title small center">Reasons I Love You</h2>
+      <p class="center muted">tap a card to flip it 💫</p>
+      <div id="reasons" class="reasons-grid"></div>
+    </section>
+
+    <!-- Memories -->
+    <section class="reveal">
+      <h2 class="script-title small center">Our Little Memories</h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <!-- The question -->
+    <section class="card question-card reveal" id="question">
+      <h2 class="script-title small">One Important Question...</h2>
+      <p class="question-text" id="question-text">Will you be mine forever? 🥺</p>
+      <div class="btn-row" id="btn-row">
+        <button class="btn yes" id="yes-btn">Yes! 💖</button>
+        <button class="btn no" id="no-btn">No 🙈</button>
+      </div>
+    </section>
+
+    <footer class="footer">Made with 💗 just for <span class="js-her-name">you</span></footer>
+  </main>
+
+  <!-- Final celebration overlay -->
+  <div id="celebrate" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-box">
+      <div class="big-heart">💞</div>
+      <h2 class="script-title">I knew it! 🥰</h2>
+      <p id="final-message"></p>
+      <button class="btn yes" id="close-overlay">Close 💌</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
