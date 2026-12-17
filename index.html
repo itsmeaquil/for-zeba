@@ -2,32 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffe3ec" />
+  <meta name="theme-color" content="#ffd6e4" />
   <meta name="color-scheme" content="only light" />
   <title>Zeba's Surprise Box 🎁</title>
-  <meta name="description" content="A little box of surprises, made with love." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <meta name="description" content="A new surprise, every single day. Made with love." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="surprises.css" />
 </head>
-<body>
+<body class="deco">
   <div id="hearts-bg" aria-hidden="true"></div>
 
   <main class="page">
     <header class="page-head">
-      <div class="hero-heart small" aria-hidden="true">🎁</div>
-      <h1 class="script-title">Zeba's Surprise Box</h1>
-      <p class="subtitle">Every surprise unlocks on its special day. 💕</p>
+      <p class="greeting" id="greeting">Hello, Zeba</p>
+      <h1 class="script-title shimmer">Zeba's Surprise Box</h1>
+      <div class="divider" aria-hidden="true"><span>❦</span></div>
+      <p class="subtitle">A new surprise unlocks every midnight. 🌙</p>
+      <div id="streak" class="streak hidden"></div>
     </header>
 
     <div id="preview-banner" class="preview-banner hidden">👀 Preview mode: everything is unlocked</div>
 
+    <a id="today-card" class="today-card hidden" href="#">
+      <span class="today-ribbon">Today's Surprise</span>
+      <span class="today-emoji" id="today-emoji">🎁</span>
+      <span class="today-title" id="today-title"></span>
+      <span class="today-sub" id="today-sub">Tap to open ✨</span>
+    </a>
+
     <section id="next-card" class="card next-card hidden">
-      <p class="next-label">Next surprise unlocks in</p>
+      <p class="next-label">Tomorrow at midnight</p>
+      <p class="next-teaser" id="next-teaser"></p>
       <div class="mini-counter">
         <div><span id="n-d">0</span><small>days</small></div>
         <div><span id="n-h">0</span><small>hrs</small></div>
@@ -36,7 +50,11 @@
       </div>
     </section>
 
-    <section id="tiles" class="tiles" aria-label="Surprises"></section>
+    <button id="install-card" class="install-card hidden" type="button">
+      📲 <span><b>Add me to your home screen</b><br />so you never miss a day 💕</span>
+    </button>
+
+    <section id="calendar" aria-label="All surprises"></section>
 
     <footer class="footer">Made with 💗 by Sahil, just for Zeba</footer>
   </main>
