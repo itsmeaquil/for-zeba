@@ -24,6 +24,7 @@ if (!s) {
   renderLocked(s);
 } else {
   markSeen(s.date);
+  if (s.type !== "link") notifyOpened(s.date, s.title);
   $("#s-emoji").textContent = s.emoji || "💝";
   $("#s-title").textContent = s.title;
   $("#s-date").textContent = prettyDate(s.date);

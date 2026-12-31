@@ -31,6 +31,15 @@ const CONTACT = {
   phone: "",
 };
 
+// 🔔 Telegram alert to Sahil when she opens a surprise (first open only).
+// Uses a private Telegram bot made with @BotFather. Leave token "" to turn alerts off.
+// Open the site once on YOUR phone with ?me=1 so your own visits don't alert you.
+// Note: this repo is public, so use a bot made ONLY for this (revoke it any time in @BotFather).
+const TELEGRAM = {
+  token: "9239041642:AAGN9n98wRTBVi6Ony8eEeYD8TLJr1DWqrU", // @Zeba_box_alerts_bot
+  chatId: "5112951609",
+};
+
 // 🏡 Nights Sahil is WITH her. Surprises on these dates (inclusive) show a sweet
 // line instead of the Call / WhatsApp buttons. Add more ranges any time.
 const TOGETHER = [

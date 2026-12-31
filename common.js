@@ -143,6 +143,25 @@ function ctaBlock(text, waText) {
   return box;
 }
 
+/* ---------- "She opened it" alert (Telegram bot) ----------
+   Sends only the surprise title + her local time. Never location or device details.
+   Skipped in preview mode and on Sahil's own phone (visit once with ?me=1). */
+const IS_SAHIL = (() => {
+  try {
+    if (new URLSearchParams(location.search).get("me") === "1") localStorage.setItem("is-sahil", "1");
+    return localStorage.getItem("is-sahil") === "1";
+  } catch { return false; }
+})();
+function notifyOpened(key, title) {
+  const tg = typeof TELEGRAM !== "undefined" ? TELEGRAM : {};
+  if (!tg.token || !tg.chatId || PREVIEW || IS_SAHIL) return;
+  try { if (localStorage.getItem("notified-" + key)) return; localStorage.setItem("notified-" + key, "1"); } catch {}
+  const time = new Date().toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
+  // plain GET = a "simple" request: no CORS preflight, Telegram allows any origin
+  const q = new URLSearchParams({ chat_id: tg.chatId, text: `💝 Zeba opened a surprise\n${title}\n🕒 ${time}` });
+  fetch(`https://api.telegram.org/bot${tg.token}/sendMessage?${q}`, { keepalive: true }).catch(() => {});
+}
+
 /* ---------- Install as an app ("Add to Home screen") ---------- */
 let installPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {
