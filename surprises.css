@@ -451,3 +451,94 @@ body.deco .card {
 .center-row { display: flex; justify-content: center; margin: 1.2rem 0; }
 #app { display: flex; flex-direction: column; gap: 1rem; }
 .spin-btn:disabled { opacity: 0.7; }
+
+/* ===================== New Year card ===================== */
+.fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+body.ny-night #hearts-bg {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(243, 217, 164, 0.28), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(255, 79, 139, 0.25), transparent 45%),
+    linear-gradient(180deg, #1a0b26 0%, #3b1036 55%, #5a1640 100%);
+}
+body.ny-night .petal { opacity: 0.5; }
+body.ny-night .script-title.shimmer {
+  background-image: linear-gradient(100deg, #f3d9a4 20%, #fff 40%, #ffb3c9 50%, #fff 60%, #f3d9a4 80%);
+}
+body.ny-night .subtitle, body.ny-night .footer { color: #f6d7e3; }
+body.ny-night .hero-date { color: var(--gold-light); }
+body.ny-night .divider { color: var(--gold-light); }
+
+.ny-hero { text-align: center; }
+.ny-year { display: flex; justify-content: center; gap: 0.08em; font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(4.5rem, 24vw, 7rem); line-height: 1; }
+.ny-year span {
+  background: linear-gradient(180deg, #fff6dc, #f3d9a4 45%, #c9974b);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255, 210, 122, 0.55));
+  animation: yearIn 0.9s cubic-bezier(.2,1.5,.4,1) both, yearGlow 2.6s ease-in-out 1.5s infinite;
+}
+@keyframes yearIn { from { opacity: 0; transform: translateY(-40px) scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes yearGlow { 50% { filter: drop-shadow(0 0 26px rgba(255, 179, 201, 0.9)); } }
+.ny-urdu { font-family: 'Noto Nastaliq Urdu', serif; color: var(--gold-light); font-size: 1.6rem; line-height: 2.4; margin-top: 0.4rem; }
+.ny-roman { font-family: 'Playfair Display', serif; font-style: italic; color: #ffc9da; font-size: 1.05rem; }
+
+.ny-card {
+  position: relative; display: block; width: min(330px, 88vw); min-height: 400px; margin: 0.6rem auto 0;
+  perspective: 1500px; background: none; border: none; padding: 0; font: inherit; cursor: pointer; text-align: left;
+}
+.ny-inside {
+  display: flex; flex-direction: column; min-height: 400px; padding: 1.6rem 1.3rem 1.3rem;
+  background: linear-gradient(180deg, #fffaf0, #fff1f5); border-radius: 18px;
+  border: 2px solid var(--gold-light); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  color: var(--plum);
+}
+.ny-msg { white-space: pre-line; line-height: 1.75; font-size: 1rem; flex: 1; }
+.ny-sign { font-family: 'Dancing Script', cursive; font-size: 1.6rem; color: var(--rose-700); text-align: right; margin-top: 0.8rem; }
+.ny-cover {
+  position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+  transition: transform 1.3s cubic-bezier(.5,.05,.3,1), opacity 0.5s ease 1s;
+}
+.ny-cover-front, .ny-cover-back {
+  position: absolute; inset: 0; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+}
+.ny-cover-front {
+  color: var(--gold-light); text-align: center;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(243, 217, 164, 0.25), transparent 55%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 10px, transparent 10px 20px),
+    linear-gradient(160deg, #5a1640, #2a0f2e);
+  border: 2px solid var(--gold); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 8px rgba(201, 151, 75, 0.25);
+}
+.ny-stars { letter-spacing: 0.6em; font-size: 1.1rem; animation: pulse 2s infinite; }
+.ny-cover-title { font-family: 'Dancing Script', cursive; font-size: 2.6rem; line-height: 1.1; color: #fff; }
+.ny-cover-year { font-family: 'Playfair Display', serif; font-style: italic; font-size: 3.4rem; line-height: 1; }
+.ny-open { margin-top: 1rem; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: #ffc9da; animation: pulse 1.6s infinite; }
+.ny-cover-back { transform: rotateY(180deg); background: linear-gradient(160deg, #fff1f5, #ffe1ec); font-size: 2.5rem; border: 2px solid var(--gold-light); }
+.ny-card.open .ny-cover { transform: rotateY(-178deg); opacity: 0; pointer-events: none; }
+.ny-card:not(.open) .ny-cover { animation: nudge 3s ease-in-out 2.5s infinite; }
+@keyframes nudge { 0%, 85%, 100% { transform: rotateY(0); } 92% { transform: rotateY(-14deg); } }
+
+.ny-wishes { text-align: left; }
+.ny-wishes .sh-label { text-align: center; margin-bottom: 0.6rem; }
+.ny-wish {
+  padding: 0.55rem 0.2rem; border-bottom: 1px dashed var(--pink-200); font-weight: 600; color: var(--plum);
+  opacity: 0; transform: translateX(-16px); transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.ny-wish:last-child { border-bottom: none; }
+.ny-wish.show { opacity: 1; transform: none; }
+
+/* Her name on the New Year card */
+.ny-name { display: flex; justify-content: center; font-family: 'Dancing Script', cursive; font-size: clamp(3.6rem, 18vw, 5rem); line-height: 1.1; margin-top: 0.2rem; }
+.ny-name span {
+  color: #fff; text-shadow: 0 0 12px rgba(255, 179, 201, 0.9), 0 0 28px rgba(255, 79, 139, 0.6);
+  animation: nameIn 0.8s cubic-bezier(.2,1.5,.4,1) both, nameTwinkle 2.4s ease-in-out infinite;
+}
+@keyframes nameIn { from { opacity: 0; transform: translateY(20px) scale(0.3) rotate(-20deg); } to { opacity: 1; transform: none; } }
+@keyframes nameTwinkle { 50% { text-shadow: 0 0 18px rgba(255, 230, 180, 1), 0 0 40px rgba(255, 179, 201, 0.9); } }
+.ny-name-ur { font-family: 'Noto Nastaliq Urdu', serif; color: var(--gold-light); font-size: 1.9rem; line-height: 2; animation: fadeIn 1s ease 2.6s both; }
+.ny-name-mean { font-family: 'Playfair Display', serif; font-style: italic; color: #ffc9da; font-size: 0.95rem; letter-spacing: 0.03em; animation: fadeIn 1s ease 3s both; margin-bottom: 0.6rem; }
+
+/* Finale */
+.ny-finale-btn { animation: beat 1.4s infinite; }
+.ny-finale p { font-family: 'Dancing Script', cursive; font-size: 2rem; line-height: 1.35; color: var(--rose-700); }
+body.ny-night .card { background: rgba(255, 250, 252, 0.95); }

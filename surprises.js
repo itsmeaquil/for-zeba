@@ -19,6 +19,7 @@
      "wheel"    → spin-the-wheel ({x} in "result" = where it landed)
      "hold"     → she holds a heart until it fills, then a message appears
      "coupons"  → love coupons she can redeem on WhatsApp
+     "newyear"  → animated New Year card with fireworks
      "link"     → opens another page (used for the first love page)
    ========================================================= */
 
@@ -29,6 +30,12 @@
 const CONTACT = {
   phone: "",
 };
+
+// 🏡 Nights Sahil is WITH her. Surprises on these dates (inclusive) show a sweet
+// line instead of the Call / WhatsApp buttons. Add more ranges any time.
+const TOGETHER = [
+  { from: "2026-12-25", to: "2027-01-02" },
+];
 
 const SURPRISES = [
   /* ================= Already opened ================= */
@@ -363,16 +370,52 @@ const SURPRISES = [
       "• to choose you again and again, every single day.\n\n" +
       "At midnight, I want the first thing I see in 2027 to be your face. And the first thing I do... you can guess. 😘\n\n" +
       "Happy New Year, meri jaan. 🎆",
-    cta: "Save me your first call of 2027 📞",
+    together: true,          // Sahil is with her tonight: no call/WhatsApp buttons
+    cta: "Put the phone down for a minute... I'm right next to you 😘",
   },
 
   {
     date: "2027-01-01",
+    type: "newyear",
+    emoji: "🎆",
+    title: "Happy New Year, Zeba!",
+    teaser: "Open me at exactly midnight 🎆✨",
+    intro: "Tap anywhere for more fireworks. 🎇",
+    together: true,          // Sahil is with her tonight: no call/WhatsApp buttons
+    year: "2027",
+    name: "Zeba",
+    nameUrdu: "زیبا",
+    nameMeaning: "your name means “beautiful”",
+    urdu: "نیا سال مبارک ہو، میری جان",
+    roman: "Naya saal mubarak ho, meri jaan",
+    cover: "For my Zeba",
+    message:
+      "Meri pyari Zeba... meri Zubiya, 💕\n\n" +
+      "The clock has just struck twelve, and the very first thought of my 2027 is you.\n\n" +
+      "Did you know your name means “beautiful”? Zeba. It's the truest word I know, " +
+      "because that's exactly what you are, inside and out.\n\n" +
+      "Last year I got the best gift of my life: you, as my wife. This year, all I want is more of us: " +
+      "more late-night talks, more silly fights that end in hugs, more chai together, and more of your laugh filling our home.\n\n" +
+      "Thank you for making 2026 the most beautiful year of my life. " +
+      "I can't wait to love you through every single day of 2027. 💖",
+    wishes: [
+      "🌸 Endless reasons to smile",
+      "🏡 A home full of love and laughter",
+      "🗺️ New places to explore, together",
+      "🌿 Good health and peace of mind",
+      "🌙 Sweet dreams every night (with me right next to you)",
+      "💖 A husband who loves you more each day (guaranteed)",
+    ],
+    finale: "Now look up from your phone, Zubiya... 👀\nI'm right here.\nCome give me my first kiss of 2027. 💋",
+  },
+
+  {
+    date: "2027-01-16",
     type: "wheel",
     emoji: "🥂",
     title: "Our First Date of 2027",
-    teaser: "Happy New Year! 🎆",
-    intro: "Happy New Year, jaan! 🎆 Spin to choose our first date of 2027.",
+    teaser: "Pick our first date of the year 🥂",
+    intro: "2027 needs a proper first date! 🥂 Spin to choose it.",
     options: ["Candle-light dinner 🕯️", "Long drive 🚗", "Movie night 🎬", "Street food date 🌮", "Sunset walk 🌅", "Ice-cream run 🍦", "Cook together 🍳", "Stay in & cuddle 🛋️"],
     result: "Our first date of 2027: {x}. It's a promise! 💍",
     cta: "Call me and let's pick the day 🗓️",
@@ -392,7 +435,7 @@ const SURPRISES = [
     poet: "Mirza Ghalib",
     meaning: "A thousand desires, each one worth dying for. Many of my wishes came true, yet still they felt too few.",
     note: "I have a thousand wishes too, and every one of them has your name in it. 😌\n\nSome I can write here... the others I'll whisper to you tonight. 🤫",
-    cta: "Want to hear the other wishes? Call me 😏",
+    cta: "Want to hear the other wishes? Come closer tonight 😏",
   },
 
   {

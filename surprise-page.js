@@ -32,6 +32,7 @@ if (!s) {
   const R = {
     letter: renderLetter, openwhen: renderOpenWhen, scratch: renderScratch, quiz: renderQuiz, gift: renderGift,
     shayari: renderShayari, cards: renderCards, jar: renderJar, wheel: renderWheel, hold: renderHold, coupons: renderCoupons,
+    newyear: renderNewYear,
   };
   if (s.type === "link") location.replace(s.url);
   else { (R[s.type] || renderLetter)(s); renderAfter(s); }
@@ -40,8 +41,15 @@ if (!s) {
 /* ---------- Bottom of every surprise: Call/WhatsApp + tomorrow's teaser ---------- */
 function renderAfter(s) {
   const after = $("#after");
-  const cta = ctaBlock(s.cta, `I just opened "${s.title}" 🥰`);
-  if (cta) after.appendChild(cta);
+  const together = s.together ||
+    (typeof TOGETHER !== "undefined" && TOGETHER.some((r) => s.date >= r.from && s.date <= r.to));
+  if (together) {
+    // Sahil is with her: a sweet line instead of Call/WhatsApp buttons
+    if (s.cta) { const c = el("div", "cta card"); c.appendChild(el("p", "cta-text", s.cta)); after.appendChild(c); }
+  } else {
+    const cta = ctaBlock(s.cta, `I just opened "${s.title}" 🥰`);
+    if (cta) after.appendChild(cta);
+  }
 
   const today = todayStr();
   const next = [...SURPRISES].sort((a, b) => a.date.localeCompare(b.date)).find((x) => x.date > today);
@@ -428,4 +436,165 @@ function renderGift(s) {
     for (let i = 0; i < 25; i++) setTimeout(spawnFloatingHeart, i * 60);
     setTimeout(() => { card.classList.remove("hidden"); card.scrollIntoView({ behavior: "smooth", block: "center" }); }, 800);
   });
+}
+
+/* ---------- New Year greeting card + fireworks ---------- */
+function renderNewYear(s) {
+  document.body.classList.add("ny-night");
+
+  // big glowing year
+  const hero = el("div", "ny-hero");
+  const year = el("div", "ny-year");
+  String(s.year || new Date().getFullYear()).split("").forEach((d, i) => {
+    const sp = el("span", "", d);
+    sp.style.animationDelay = 0.3 + i * 0.25 + "s";
+    year.appendChild(sp);
+  });
+  hero.appendChild(year);
+  if (s.name) {
+    // her name, letter by letter, with its Urdu spelling and meaning
+    const nm = el("div", "ny-name");
+    nm.setAttribute("aria-label", s.name);
+    s.name.split("").forEach((ch, i) => {
+      const sp = el("span", "", ch);
+      sp.style.animationDelay = 1.4 + i * 0.22 + "s, " + (2.6 + i * 0.22) + "s";
+      nm.appendChild(sp);
+    });
+    hero.appendChild(nm);
+    if (s.nameUrdu) {
+      const nu = el("p", "ny-name-ur", s.nameUrdu);
+      nu.lang = "ur"; nu.dir = "rtl";
+      hero.appendChild(nu);
+    }
+    if (s.nameMeaning) hero.appendChild(el("p", "ny-name-mean", s.nameMeaning));
+  }
+  if (s.urdu) {
+    const ur = el("p", "ny-urdu", s.urdu);
+    ur.lang = "ur"; ur.dir = "rtl";
+    hero.appendChild(ur);
+  }
+  if (s.roman) hero.appendChild(el("p", "ny-roman", s.roman));
+  app.appendChild(hero);
+
+  // the greeting card: tap the cover to open it
+  const card = el("button", "ny-card");
+  card.type = "button";
+  card.setAttribute("aria-label", "Open the card");
+  card.innerHTML =
+    '<span class="ny-inside"><span class="ny-msg"></span><span class="ny-sign">— Tumhara Sahil 💌</span></span>' +
+    '<span class="ny-cover"><span class="ny-cover-front"><span class="ny-stars">✦ ✧ ✦</span><span class="ny-cover-title"></span><span class="ny-cover-year"></span><span class="ny-open">tap to open</span></span><span class="ny-cover-back">✨</span></span>';
+  card.querySelector(".ny-msg").textContent = s.message || "";
+  card.querySelector(".ny-cover-title").textContent = s.cover || "For you";
+  card.querySelector(".ny-cover-year").textContent = s.year || "";
+  app.appendChild(card);
+
+  // wishes, revealed after the card opens
+  const wishes = el("div", "card ny-wishes hidden");
+  wishes.appendChild(el("p", "sh-label", "My wishes for you this year"));
+  const items = (s.wishes || []).map((w) => { const p = el("p", "ny-wish", w); wishes.appendChild(p); return p; });
+  app.appendChild(wishes);
+
+  // finale: one last button that sends her back to you, in person
+  const finRow = el("div", "center-row hidden");
+  const finBtn = el("button", "btn yes ny-finale-btn", "One last thing... 🤫");
+  finRow.appendChild(finBtn);
+  const fin = el("div", "card hidden reveal-msg ny-finale");
+  fin.appendChild(el("p", "pre", s.finale || ""));
+  if (s.finale) app.append(finRow, fin);
+  finBtn.addEventListener("click", () => {
+    finRow.classList.add("hidden");
+    fin.classList.remove("hidden");
+    fin.scrollIntoView({ behavior: "smooth", block: "center" });
+    buzz([100, 60, 100, 60, 250]);
+    burstFrom(fin, 36);
+    launchFireworks(8);
+    for (let k = 0; k < 40; k++) setTimeout(spawnFloatingHeart, k * 50);
+  });
+
+  card.addEventListener("click", () => {
+    if (card.classList.contains("open")) return;
+    card.classList.add("open");
+    buzz([60, 40, 120]);
+    burstFrom(card, 30);
+    launchFireworks(6);
+    setTimeout(() => {
+      wishes.classList.remove("hidden");
+      items.forEach((p, i) => setTimeout(() => p.classList.add("show"), 400 + i * 450));
+      setTimeout(() => finRow.classList.remove("hidden"), 600 + items.length * 450);
+    }, 1100);
+  });
+
+  startFireworks();
+}
+
+/* Lightweight canvas fireworks: rockets rise, burst into pink/gold sparks. */
+var fwLaunch; // assigned in startFireworks (var: the page renders before this line runs)
+function launchFireworks(n) { if (fwLaunch) fwLaunch(n); }
+function startFireworks() {
+  const c = document.createElement("canvas");
+  c.className = "fireworks";
+  document.body.prepend(c);
+  const ctx = c.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+  const size = () => { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener("resize", size);
+  const COLORS = ["#ff7aa2", "#ffd27a", "#ffffff", "#ff4f8b", "#f3d9a4", "#ffb3c9", "#c9a0ff"];
+  const rockets = [], sparks = [];
+  let autoUntil = performance.now() + 14000, running = false, nextAuto = 0;
+
+  const rocket = () => rockets.push({
+    x: W * (0.15 + Math.random() * 0.7), y: H, vx: (Math.random() - 0.5) * 1.2,
+    vy: -(H * 0.012 + Math.random() * H * 0.004), color: COLORS[Math.floor(Math.random() * COLORS.length)],
+  });
+  const burst = (r) => {
+    const n = 55 + Math.floor(Math.random() * 30), heart = Math.random() < 0.35;
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n;
+      let vx, vy;
+      if (heart) { // heart-shaped burst
+        const t = a, k = 0.18 + Math.random() * 0.02;
+        vx = k * 16 * Math.pow(Math.sin(t), 3);
+        vy = -k * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      } else {
+        const sp = 1.5 + Math.random() * 3.2; vx = Math.cos(a) * sp; vy = Math.sin(a) * sp;
+      }
+      sparks.push({ x: r.x, y: r.y, vx, vy, life: 1, decay: 0.012 + Math.random() * 0.012,
+        color: Math.random() < 0.8 ? r.color : COLORS[Math.floor(Math.random() * COLORS.length)] });
+    }
+  };
+  const frame = (t) => {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,0.22)";
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    if (t < autoUntil && t > nextAuto && !document.hidden) { rocket(); nextAuto = t + 450 + Math.random() * 700; }
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.x += r.vx; r.y += r.vy; r.vy += 0.06;
+      ctx.fillStyle = r.color; ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2); ctx.fill();
+      if (r.vy >= -1.2) { burst(r); rockets.splice(i, 1); }
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.035; p.vx *= 0.985; p.vy *= 0.985; p.life -= p.decay;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (rockets.length || sparks.length || t < autoUntil) requestAnimationFrame(frame);
+    else { running = false; ctx.clearRect(0, 0, W, H); }
+  };
+  fwLaunch = (n = 3) => {
+    for (let i = 0; i < n; i++) setTimeout(rocket, i * 180);
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  };
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("a, .btn")) return;
+    autoUntil = Math.max(autoUntil, performance.now() + 2500);
+    fwLaunch(2);
+  });
+  running = true;
+  requestAnimationFrame(frame);
 }
